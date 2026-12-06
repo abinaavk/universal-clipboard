@@ -1,5 +1,12 @@
 # Universal Clipboard (uclip)
 
+Private, end-to-end encrypted synced clipboard for desktop, Android and browsers.
+
+**Tech stack:** Node.js 20+, browser JavaScript and Web Crypto; optional Flask proxy and Docker.
+
+**Status:** TODO — owner to confirm active / finished / archived. See the existing verification notes for current implementation limits.
+
+
 Copy on one device, paste on another. A private, **end-to-end encrypted** clipboard that syncs live across Windows, Linux, macOS, Android and any browser, with real accounts (email + password or Google).
 
 Live site: <https://uclip.gaiasentinel.online>
@@ -56,7 +63,9 @@ npm test
 Production (Docker). The relay is published on host port `UC_PORT` (default `7410`, pick any free port in 7000-8000):
 
 ```bash
-# 1. fill in .env (committed with empty values): UC_PORT, UC_RESEND_API_KEY, UC_GOOGLE_CLIENT_ID/SECRET, ...
+# 1. copy the example and fill your private values:
+cp .env.example .env
+# UC_PORT, UC_RESEND_API_KEY, UC_GOOGLE_CLIENT_ID/SECRET, ...
 docker compose up -d --build    # http://<host>:7410
 # 2. point your HTTPS reverse proxy / tunnel for uclip.gaiasentinel.online at that port
 #    (set UC_BIND=127.0.0.1 in .env if the proxy is on the same machine)
@@ -75,7 +84,7 @@ gunicorn --bind 127.0.0.1:7410 --workers 1 --threads 64 app:app
 
 HTTPS is required for the web app, Google sign-in and the installers. To let this stack serve HTTPS itself (ports 80/443, automatic certificates) use `docker compose --profile https up -d --build`.
 
-Do not push real keys back to git: `.env` is tracked only as an empty template.
+Do not push real keys to Git. `.env` is ignored; `.env.example` is the committed template.
 
 What you need to supply:
 
@@ -113,3 +122,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, bug reports, pull reques
 ## Status
 
 Automated tests cover accounts, sessions, Google flow (against a mock Google), device approval, CSRF, rate limiting, the website/SEO files, the installer, and two real `uclip daemon` processes including the session-only behaviour. The web app was driven in headless Chromium (sign-up, live sync between two browsers, revoke). **Not yet exercised on real hardware:** the Windows PowerShell backend and `install.ps1`, Wayland/X11/Termux backends, the Android PWA, and a real Google/Resend account.
+
+## License
+
+Project code is provided under the [MIT License](LICENSE), matching `package.json`.

@@ -2,3 +2,26 @@ node_modules/
 data/
 *.log
 .claude/
+
+# Local credentials and runtime files
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.pem
+session.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.bak
+.DS_Store
+.paperclip/
